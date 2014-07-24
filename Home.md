@@ -14,10 +14,10 @@
     * Groups
 
 
-## Welcome <a name="Welcome">
+## Welcome
 This wiki is designed to assist front end developers connect and utilize the RESTful API for their application.  This introduction page includes generic information that is applicable to all of the apps using the DASH server.
 
-## Using the API <a name="Using the API">
+## Using the API 
 Each resource for each application has a dedicated page on the wiki.  You can find a comprehensive list of resources on the home page for that app. An applications resources are accessed by navigating to housuggest.org:8888/*APP NAME HERE*/*RESOURCE*.   Here is a description of the components of a resources wiki.
 
 ### Type Definition 
@@ -37,11 +37,11 @@ Each resource for each application has a dedicated page on the wiki.  You can fi
 3. Declares which roles and permissions are required for access.
 4. Provides the format of possible responses.
 
-##Authentication <a name="Authentication">
+##Authentication 
 All apps will use some form of authentication.  Every API request must include a Basic Authorization header, which will be evaluated for validity, prior to performing an service. The password should be hashed and salted  (Please see @CarlSteven or @Tswiggs for our hashing salting algorithm) before encoding the username/password into Basic.  See the section on error codes 401 and 500, code 5001 "access is denied", for information about handling failed Authentication.
 
-##The Cors Filter <a name="The Cors Filter">
+##The Cors Filter
 TODO: Write instructions for using preflights.
 
-##Error Codes <a name="Error Codes">
+##Error Codes
 TODO: Write decriptions of each error code
