@@ -12,7 +12,7 @@
   * [Error Codes](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#error-codes)
 2. [Volunteer Management App](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki/Volunteer-Management#volunteer-management-app)
   * Welcome
-  * [API](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki/Volunteer-Management#api)
+  * API
     * Users
     * Groups
 
