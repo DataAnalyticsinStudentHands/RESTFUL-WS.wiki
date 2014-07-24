@@ -1,8 +1,5 @@
 #Volunteer Management App
-##Welcome
-
-## API
-
+##Contents
 1. Users
   * Type Definition
   * Create
@@ -15,3 +12,17 @@
   * Delete
   * Managers
   * Members
+
+# API
+## Users
+### Type Definition
+### Create
+### Modify
+### Delete
+## Group
+### Type Definition
+### Create
+### Modify
+### Delete
+### Managers
+### Members
