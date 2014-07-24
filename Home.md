@@ -2,9 +2,12 @@
 
 ##Contents
 1. Introduction
-  * Welcome
-  * How to use the API
-  * Authentication
+  * [Welcome](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#welcome)
+  * [Using the API](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#using-the-api)
+    * [Type Definition](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#type-definition)
+    * [Resource Use Cases](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#resource-use-cases-create-read-update-delete-ect)
+    * [Permission Management](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#permission-management-use-cases-only-for-resources-utilizing-access-control)
+ * [Authentication](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#authentication)
   * Cors Filter
   * Error Codes
 2. Volunteer Management App
