@@ -1,4 +1,4 @@
-#Volunteer Management App Back-End
+#Volunteer Management App
 
 ## API
 
