@@ -11,7 +11,7 @@
   * [The Cors Filter](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#the-cors-filter)
   * [Error Codes](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#error-codes)
 2. [Volunteer Management App](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki/Volunteer-Management#volunteer-management-app)
-  * Welcome
+  * Contents
   * API
     * Users
     * Groups
