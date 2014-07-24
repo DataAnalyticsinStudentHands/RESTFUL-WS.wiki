@@ -1,11 +1,11 @@
 #Volunteer Management App
-##Contents
-1. Users
+1. Introduction
+2. Users
   * Type Definition
   * Create
   * Modify
   * Delete
-2. Groups
+3. Groups
   * Type Definition
   * Create
   * Modify
@@ -13,6 +13,7 @@
   * Managers
   * Members
 
+##Introduction
 # API
 ## Users
 ### Type Definition
