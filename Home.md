@@ -1,7 +1,7 @@
 # DASH Volunteer Management App Backend
 
 ##Contents
-1. Introduction
+1. [Introduction](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#welcome)
   * [Welcome](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#welcome)
   * [Using the API](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#using-the-api)
     * [Type Definition](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#type-definition)
