@@ -8,11 +8,11 @@
     * [Resource Use Cases](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#resource-use-cases-create-read-update-delete-ect)
     * [Permission Management](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#permission-management-use-cases-only-for-resources-utilizing-access-control)
  * [Authentication](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#authentication)
-  * Cors Filter
-  * Error Codes
-2. Volunteer Management App
+  * [The Cors Filter](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#the-cors-filter)
+  * [Error Codes](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki#error-codes)
+2. [Volunteer Management App](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki/Volunteer-Management#volunteer-management-app)
   * Welcome
-  * API
+  * [API](https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/wiki/Volunteer-Management#api)
     * Users
     * Groups
 
