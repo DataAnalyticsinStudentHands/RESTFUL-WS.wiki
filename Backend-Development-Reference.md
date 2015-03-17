@@ -12,7 +12,7 @@ Every project extended from this code base is built using a similar architecture
 1. a service layer where application logic is implemented 
 1. a DAO layer which formulates queries to read, write and delete objects in the database. 
 
-![A simple diagram of our three layer architecture](http://imgur.com/ROhqVxG)
+![A simple diagram of our three layer architecture](http://i.imgur.com/ROhqVxG.png)
 
 Each domain object can have two forms:
 
