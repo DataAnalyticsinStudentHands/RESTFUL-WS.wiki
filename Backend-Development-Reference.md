@@ -12,7 +12,9 @@ Every project extended from this code base is built using a similar architecture
 1. a service layer where application logic is implemented 
 1. a DAO layer which formulates queries to read, write and delete objects in the database. 
 
-Each domain object has two forms:
+![A simple diagram of our three layer architecture](http://imgur.com/ROhqVxG)
+
+Each domain object can have two forms:
 
 1. POJO (Plain Old Java Object), the java representation of the object and can be converted to/created from JSON objects
 1. Entity, a mapping to convert the POJO into fields in a database
