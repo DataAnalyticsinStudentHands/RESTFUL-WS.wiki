@@ -23,6 +23,9 @@ Please note: Newer projects combine the POJO and Entity in one object. These pro
 
 ### The Resource Layer
 
-The resource layer can be found in the directory "src/.../pojo". 
+The resource layer can be found in the directory "src/.../pojo". We will be stepping through SampleObjectResource.java.
+
+`@Component("sampleObjectResource")`
+`@Path("/sampleObjects")`
 
 
