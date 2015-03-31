@@ -21,7 +21,9 @@ Each domain object can have two forms:
 
 Please note: Newer projects combine the POJO and Entity in one object. These projects will only have SampleObject.java and will not contain SampleObjectEntity.java
 
-### The Resource Layer
+## The Resource Layer
+
+###Defining the Resource Class
 
 The resource layer can be found in the directory "src/.../pojo". We will be stepping through SampleObjectResource.java.
 
@@ -29,9 +31,110 @@ The resource layer can be found in the directory "src/.../pojo". We will be step
     @Path("/sampleObjects")
     public class SampleObjectResource {...}
 
-@Component registers the class as part of the web service and  will be used on resources, like everywhere else, when creating your own resource class just replace "sampleObject" with "yourObjectClassName".
+@Component registers the class as part of the web service and  will be used on the resource, service implementation, and DAO implementation layers.  When creating your own resource class just replace "sampleObject" with "yourObjectClassName".
 
 @Path defines the url that this resource can be accessed at.  In practice it appends the "/sampleObjects" to the end of the URL for the webservice.
 
+###Returning Information from the API
 
+The body of the resource class contains your API methods.  At its most basic it contains methods to create, read, edit, and delete a domain object of that resource class also know as "CRUD". When looking at SampleObjectResource.java you will notice there are many more methods than just these four and you are able to add  and removed unused methods to customize the API.  
 
+Most API methods return either a Response object or domain object/objects.  A Response object contains an HTTP status code and a message body which can contain an error message or other information and is used when you want to communicate that something did or did not work but you have no data that needs to be transmitted. When you need to return data to the client, you can return the POJO version of your domain object or even a collection of POJOs. 
+
+####To return a status code
+
+There are standardized HTTP status codes which we try to use.  Refer to http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html for more information.
+
+There are a couple of reasons you would want to return a response code:
+
+1. Everything worked just fine but you don't need to return an object or
+1. Something went wrong and you need to let the client know why.
+
+#####Case 1
+
+    @POST
+	@Consumes({ MediaType.APPLICATION_JSON })
+	@Produces({ MediaType.TEXT_HTML })
+	public Response createSampleObject(SampleObject sampleObject)
+			throws AppException {
+		Long createSampleObjectId = sampleObjectService
+				.createSampleObject(sampleObject);
+		return Response
+				.status(Response.Status.CREATED)
+				// 201
+				.entity("A new sampleObject has been created at index")
+				.header("Location", String.valueOf(createSampleObjectId))
+				.header("ObjectId", String.valueOf(createSampleObjectId))
+				.build();
+	}
+
+In this method the API takes in a JSON string, converts it to a POJO, and then creates a new row in the database to record this object. For this method we don't need to send the client the object back since they are writing to the database and it makes sense just to let the client know that everything worked the way it should.
+
+To return a Response object, you would just make the method return type Response, set the @Produces annotation as "MediaType.TEXT_HTML" and then return a Response object created like the one above.  With this implementation, if no exceptions are thrown, this method will return a 201 (Created) code which tells the client that the request was successfully executed on the new object was created.
+
+#####Case 2
+
+Unlike the Case 1, sending an error code can happen in any layer of the backend and can occur in every API method, regardless of its defined return type.  Obviously we would never make a API method that's sole purpose was to return an error.  Instead we throw an exception and any unhandled exceptions will be returned to the client device.
+
+    @GET
+	@Path("{id}")
+	@Produces({ MediaType.APPLICATION_JSON })
+	public Response getSampleObjectById(@PathParam("id") Long id,
+			@QueryParam("detailed") boolean detailed) throws IOException,
+			AppException {
+		SampleObject sampleObjectById = sampleObjectService
+				.getSampleObjectById(id);
+		return Response.status(200)
+				.entity(new GenericEntity<SampleObject>(sampleObjectById) {
+				}).header("Access-Control-Allow-Headers", "X-extra-header")
+				.allow("OPTIONS").build();
+	}
+
+This method returns a JSON translation of a sampleObject when it works properly. But if the user were to ask for a sampleObject that doesn't exist the API needs to return an error code with a message about why the request failed.
+
+Notice that this method's return type is SampleObject, not Response but it Throws exceptions IOException and AppException.  IOExceptions are thrown by Hibernate when a query to the database fails, AppExceptions can be generated by code that you write and are a the best way for you to communicate to the client that something went wrong. 
+
+The AppException class is defined in https://github.com/DataAnalyticsinStudentHands/RESTFUL-WS/blob/master/src/main/java/dash/errorhandling/AppException.java
+
+ In this example the most common error which will be communicated to the client is that a sampleObject with the ObjectId that they provided does not exist (error code 404).  The exception is thrown in the sampleObjectServiceImpl.java(line: 89):
+
+    public SampleObject getSampleObjectById(Long id) throws AppException {
+		SampleObjectEntity sampleObjectById = sampleObjectDao
+				.getSampleObjectById(id);
+		if (sampleObjectById == null) {
+			throw new AppException(Response.Status.NOT_FOUND.getStatusCode(),
+					404, "The sampleObject you requested with id " + id
+							+ " was not found in the database",
+					"Verify the existence of the sampleObject with the id "
+							+ id + " in the database",
+					AppConstants.DASH_POST_URL);
+		}
+
+		return new SampleObject(sampleObjectDao.getSampleObjectById(id));
+	}
+
+On line 92 it checks if the sampleObjectById is still null, meaning that it was not found.  If it is null the AppException is built with the 404 error and a quick message about what happened is included. The exception is handed up the stack until its caught by the servlet container which converts it into a response to send to the user.
+
+####To return a JSON or JSON array
+
+An API method can return POJO or even a List of POJOs which Jackson will translate into a JSON string. The POJO we are working with in these examples is SampleObject.java. Refer to this section for instructions on how to define POJOs so that they are mapped for JSON conversion.
+
+#####Return a single POJO
+
+One of the basic API methods of C.R.U.D. is Read.  It should provide the user with a JSON of the object that they requested. The following method is the default implementation:
+
+    @GET
+    @Path("{id}")
+    @Produces({ MediaType.APPLICATION_JSON })
+	public Response getSampleObjectById(@PathParam("id") Long id,
+			@QueryParam("detailed") boolean detailed) throws IOException,
+			AppException {
+		SampleObject sampleObjectById = sampleObjectService
+				.getSampleObjectById(id);
+		return Response.status(200)
+				.entity(new GenericEntity<SampleObject>(sampleObjectById) {
+				}).header("Access-Control-Allow-Headers", "X-extra-header")
+				.allow("OPTIONS").build();
+	}
+
+The @Produces({ MediaType.APPLICATION_JSON }) annotation tells Jackson to convert your object to 
