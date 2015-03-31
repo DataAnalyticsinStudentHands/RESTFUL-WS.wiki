@@ -25,7 +25,13 @@ Please note: Newer projects combine the POJO and Entity in one object. These pro
 
 The resource layer can be found in the directory "src/.../pojo". We will be stepping through SampleObjectResource.java.
 
-`@Component("sampleObjectResource")
-@Path("/sampleObjects")`
+    @Component("sampleObjectResource")
+    @Path("/sampleObjects")
+    public class SampleObjectResource {...}
+
+@Component registers the class as part of the web service and  will be used on resources, like everywhere else, when creating your own resource class just replace "sampleObject" with "yourObjectClassName".
+
+@Path defines the url that this resource can be accessed at.  In practice it appends the "/sampleObjects" to the end of the URL for the webservice.
+
 
 
