@@ -121,7 +121,7 @@ An API method can return POJO or even a List of POJOs which Jackson will transla
 
 #####Return a single POJO
 
-One of the basic API methods of C.R.U.D. is Read.  It should provide the user with a JSON of the object that they requested. The following method is the default implementation:
+One of the basic API methods of C.**R**.U.D. is Read.  It should provide the user with a JSON of the object that they requested. There are two ways to achieve this. The following method is an implementation where you return a collection with only one object:
 
     @GET
     @Path("{id}")
@@ -137,4 +137,38 @@ One of the basic API methods of C.R.U.D. is Read.  It should provide the user wi
 				.allow("OPTIONS").build();
 	}
 
-The @Produces({ MediaType.APPLICATION_JSON }) annotation tells Jackson to convert your object to 
+The @Produces({ MediaType.APPLICATION_JSON }) annotation tells Jackson to treat your object as a JSON string.  Lines 128-131 build the response object which contains the SampleObject. Response.entity(GenericEntity) is where you wrap your SampleObjects in a GenericEntity which can be converted into a JSON string.
+
+The alternative method for returning a single object is the recommended implementation.  
+
+    @GET
+	@Path("myUser")
+	@Produces({ MediaType.APPLICATION_JSON })
+	public User getMyUser()
+			throws AppException {
+		List<User> users = userService.getMyUser();
+		if (!users.isEmpty()) {
+			return users.get(0);
+		}
+		else
+			return null;
+	}
+
+Again the @Produces annotation declares that we are sending a JSON. This implementation just returns the POJO version of the object that you want to return.  This relies on the @XmlElement annotations in POJO class declaration and requires no special Response object or generics.
+
+#####Return an Array of Objects
+
+You can return a collection of objects similar to the first implementation of returning a single object above. Here is the example implementation:
+
+    @GET
+	@Produces({ MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML })
+	public List<SampleObject> getSampleObjects(
+			@QueryParam("numberOfSampleObjects") @DefaultValue("25") int numberOfSampleObjects,
+			@QueryParam("startIndex") @DefaultValue("0") Long startIndex)
+			throws IOException, AppException {
+		List<SampleObject> sampleObjects = sampleObjectService
+				.getSampleObjects(numberOfSampleObjects, startIndex);
+		return sampleObjects;
+	}
+
+@Produces tag allows the method to produce a JSON string or the XML form of the same collection (The client can use a header to select which version they need).  Just build a list of the objects to be returned and Jackson will convert it to the proper form.
