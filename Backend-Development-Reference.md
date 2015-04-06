@@ -1,8 +1,10 @@
 # Introduction
 
-This page of the wiki is intended to assist backend developers with understanding the design strategies we've used to create this generic and flexible backend and how to extend this code base for a new project.  
+This page of the wiki is intended to assist backend developers with understanding the design strategies we've used to create this generic and flexible backend and how to extend this code base for a new project.  Our design of this backend is based on Object Oriented Design and you should be familiar with that paradigm before attempting to design your own implementations. You should also be familiar with HTTP protocol and how clients and servers interact in general.
 
 This wiki page is going to use the SampleObject as an example for each layer of the project for implementing CRUD (Create, Read, Write, Delete) services.  SampleObject is a "plain old java object" which represents a generic domain object for you to copy/paste->find/replace and implement your own domain objects.  See the section on "Extending the Project for a New Application" for tips on how to use the SampleObject stack to rapidly implement new domain object.
+
+Our design of this backend is based on Object Oriented Design and you should be familiar with that paradigm before attempting to design your own implementations.
 
 # Architecture
 
@@ -34,6 +36,42 @@ The resource layer can be found in the directory "src/.../pojo". We will be step
 @Component registers the class as part of the web service and  will be used on the resource, service implementation, and DAO implementation layers.  When creating your own resource class just replace "sampleObject" with "yourObjectClassName".
 
 @Path defines the url that this resource can be accessed at.  In practice it appends the "/sampleObjects" to the end of the URL for the webservice.
+
+###Creating New Objects
+
+In **C**.R.U.D the 'C' stands for Create.  The first thing a new user is going to do when they use and application is register or create a new account. Every time a user writes a comment or starts a new group they are creating new database entries which will be read, modified and deleted as the people use the application.
+
+Generally the API returns a status code which tells the client application that the object was successfully created or that the creation failed and will describe why.
+
+####Creating a Single Object
+
+The create method for a resource should be accessed by a @POST to the resources root path.
+
+	@POST
+	@Consumes({ MediaType.APPLICATION_JSON })
+	@Produces({ MediaType.TEXT_HTML })
+	public Response createSampleObject(SampleObject sampleObject)
+			throws AppException {
+		Long createSampleObjectId = sampleObjectService
+				.createSampleObject(sampleObject);
+		return Response
+				.status(Response.Status.CREATED)
+				// 201
+				.entity("A new sampleObject has been created at index")
+				.header("Location", String.valueOf(createSampleObjectId))
+				.header("ObjectId", String.valueOf(createSampleObjectId))
+				.build();
+	}
+	
+The @Consumes tag defines that the Client need to send a JSON string as input.  Jackson will automatically take the incoming JSON and attempt to map it to the methods parameter which in this case is of type SampleObject.  This relies on the mapping provided in SampleObject.java by the @XMLElement tags.
+
+Inside the method the sampleObject is handed to the createSampleObject funtion of the Service layer.  If everything is successful then the method returns the 201 code and includes information about the new objects ID and the URL to access it.
+
+See the section on returning status codes and the section on object creation at the service level for how to return useful error information.
+
+####Creating a collection of Objects
+
+*See createSampleObjects(List<SampleObject> sampleObjects) example.  Note that this method is not in use and its use is restricted to ROOT for testing purposes only.
 
 ###Returning Information from the API
 
@@ -115,13 +153,15 @@ The AppException class is defined in https://github.com/DataAnalyticsinStudentHa
 
 On line 92 it checks if the sampleObjectById is still null, meaning that it was not found.  If it is null the AppException is built with the 404 error and a quick message about what happened is included. The exception is handed up the stack until its caught by the servlet container which converts it into a response to send to the user.
 
-####To return a JSON or JSON array
+####To return an Object or and Array of Objects
+
+One of the basic API methods of C.**R**.U.D. is Read.  It should provide the user with a JSON of the object that they requested.  All read based methods should be accessed through a @GET request and therefore will start with that annotation.
 
 An API method can return POJO or even a List of POJOs which Jackson will translate into a JSON string. The POJO we are working with in these examples is SampleObject.java. Refer to this section for instructions on how to define POJOs so that they are mapped for JSON conversion.
 
 #####Return a single POJO
 
-One of the basic API methods of C.**R**.U.D. is Read.  It should provide the user with a JSON of the object that they requested. There are two ways to achieve this. The following method is an implementation where you return a collection with only one object:
+ There are two ways to achieve this. The following method is an implementation where you return a collection with only one object:
 
     @GET
     @Path("{id}")
