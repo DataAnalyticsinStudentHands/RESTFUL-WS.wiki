@@ -4,9 +4,17 @@ The service layer is comprised of two pieces: an interface and the implementatio
 
 A resources method will call a service layer method via the interface, passing POJOs into the service layer.  The service layer then can perform any operations necessary on the data and then can do any combination of the following: return data back to the resource layer for transmission to the client and/or it can access methods of the DAO layer to manipulate the database.
 
-##  Access Control
+##  Access Control Lists
 
-We utilize Spring Security to protect data from unauthorized access. There are two primary things that you will need to be able to do; restrict access to an object/method and grant/revoke permissions on an object.
+We utilize Spring Security to protect data from unauthorized access. There are three primary things that you will need to be able to do; 
+1.Restrict access to an object/method 
+1.Register an object and initialize its ACL
+1.Grant/revoke permissions on an object
+
+
+There are several classes in the security directory that implement our version of ACLs. Please note that we have overwritten several classes with custom implementations. These classes are typically named "CustomWhatever.java" and there is inline documentations about what was modified.
+
+For information about the database schema see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/domain-acls.html
 
 #### Restrict Access 
 
@@ -27,3 +35,5 @@ PostFilter will read through the returned collection(filterObject) and remove an
 For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
 
 #### Grant/Revoke Permissions for a User
+
+The GenericAclController.java class contains everything necessary for granting and revoking permissions.
