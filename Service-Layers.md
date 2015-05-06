@@ -6,7 +6,7 @@ A resources method will call a service layer method via the interface, passing P
 
 ##  Access Control
 
-We utilize Spring Security to protect data from unauthorized access.  We will be referencing  .../Service/SampleObjectService.java
+We utilize Spring Security to protect data from unauthorized access. There are two primary things that you will need to be able to do; restrict access to an object/method and grant/revoke permissions on an object.
 
 #### Restrict Access 
 
@@ -25,3 +25,5 @@ Another similar tag is the PostFilter.
 PostFilter will read through the returned collection(filterObject) and remove any objects which the current user doesn't have the required permission (in this case READ)
 
 For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
+
+#### Grant/Revoke Permissions for a User
