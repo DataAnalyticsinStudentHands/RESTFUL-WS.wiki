@@ -7,9 +7,9 @@ A resources method will call a service layer method via the interface, passing P
 ##  Access Control Lists
 
 We utilize Spring Security to protect data from unauthorized access. There are three primary things that you will need to be able to do; 
-1.Restrict access to an object/method 
-1.Register an object and initialize its ACL
-1.Grant/revoke permissions on an object
+1. Restrict access to an object/method 
+1. Register an object and initialize its ACL
+1. Grant/revoke permissions on an object
 
 
 There are several classes in the security directory that implement our version of ACLs. Please note that we have overwritten several classes with custom implementations. These classes are typically named "CustomWhatever.java" and there is inline documentations about what was modified.
