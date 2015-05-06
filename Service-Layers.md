@@ -26,4 +26,4 @@ Another similar tag is the PostFilter.
 
 PostFilter will read through the returned collection(filterObject) and removed any objects which the current user doesn't have the required permission (in this case READ)
 
-For more information about built security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
+For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
