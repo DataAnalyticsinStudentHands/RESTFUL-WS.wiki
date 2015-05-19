@@ -54,7 +54,7 @@ First the class you wish to use ACLs on must implement the interface IAclObject.
 
 **Please note our implementation of Springs ACL does not rely on ownership for anything and in many cases ownership is just given to the root user.
 
-After creating the ACL for a object you should be sure to give read, write, delete permissions to the User who created the object, if that is appropriate.
+After creating the ACL for a object you should be sure to give read, write, delete permissions to the User who created the object, if that is appropriate.  See the section below about creating permissions.
 
 Example implementation from SampleObjectServiceDbAccessImpl.java
 
