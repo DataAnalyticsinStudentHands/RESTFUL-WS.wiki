@@ -1,4 +1,4 @@
-#  Access Control Lists
+#  Introduction
 
 We utilize Spring Security to protect data from unauthorized access. There are three primary things that you will need to be able to do: 
 
@@ -11,7 +11,7 @@ There are several classes in the security directory that implement our version o
 
 For information about the database schema see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/domain-acls.html
 
-#### Restrict Access 
+# Restrict Access 
 
 The first use case of ACLs is to prevent access to data that a client does not have permission to read.  By default the permissions required are checked against the permissions granted to the currently authorized user.
 
@@ -29,7 +29,7 @@ PostFilter will read through the returned collection(filterObject) and remove an
 
 For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
 
-#### Register/Unregister an Object with Spring and Create/Delete its ACL
+# Register/Unregister an Object with Spring and Create/Delete its ACL
 
 Before you can keep track of who is allowed which permissions on an object, you must first register the object with spring and create the ACL for that object.
 
@@ -71,7 +71,7 @@ Example implementation from SampleObjectServiceDbAccessImpl.java
 
 When an object that has an ACL is deleted (ie. in the service implementation delete method), its ACL also needs removal.  Use GenericAclController.DeleteACL(T) to destroy the associated ACL.
 
-#### Grant/Revoke Permissions for a User
+# Grant/Revoke Permissions for a User
 
  You will use the GenericAclController.java class in the service layer implementation to grant and revoke permissions.  The object must have already been registered with Spring and have an ACL previously created before you may uses these methods.
 
