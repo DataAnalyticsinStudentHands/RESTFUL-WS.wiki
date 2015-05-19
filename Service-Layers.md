@@ -35,7 +35,7 @@ PostFilter will read through the returned collection(filterObject) and remove an
 
 For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
 
-#### Register an Object with Spring and Create its ACL
+#### Register/Unregister an Object with Spring and Create/Delete its ACL
 
 Before you can keep track of who is allowed which permissions on an object, you must first register the object with spring and create the ACL for that object.
 
@@ -50,7 +50,7 @@ Other than these two cases, most POJO's which contain domain data are going to u
 
 ###### How to Register an Object (except the User)
 
-First the class you wish to use ACLs on must implement the interface IAclObject. When an object of this class is instantiated you will need to use the GenericAclController.java class to register the object with Spring Security and create its ACL. There are two methods CreateACL(T) and CreateACL(T, sid) that are used to register the object.  CreateACL(T) will set ownership of the object to the currently authenticated User and CreateACL(T,sid) allows you to pass in the sid of another User which you would like to grant ownership to.
+First the class you wish to use ACLs on must implement the interface IAclObject. When an object of this class is instantiated (in the service implementation layer) you will need to use the GenericAclController.java class to register the object with Spring Security and create its ACL. There are two methods CreateACL(T) and CreateACL(T, sid) that are used to register the object.  CreateACL(T) will set ownership of the object to the currently authenticated User and CreateACL(T,sid) allows you to pass in the sid of another User which you would like to grant ownership to.
 
 **Please note our implementation of Springs ACL does not rely on ownership for anything and in many cases ownership is just given to the root user.
 
@@ -73,6 +73,17 @@ Example implementation from SampleObjectServiceDbAccessImpl.java
 		return sampleObjectId;
 	}
 
+###### Unregister and Delete ACL
+
+When an object that has an ACL is deleted (ie. in the service implementation delete method), its ACL also needs removal.  Use GenericAclController.DeleteACL(T) to destroy the associated ACL.
+
 #### Grant/Revoke Permissions for a User
 
-The GenericAclController.java class contains everything necessary for granting and revoking permissions.
+ You will use the GenericAclController.java class in the service layer implementation to grant and revoke permissions.  The object must have already been registered with Spring and have an ACL previously created before you may uses these methods.
+
+###### Granting Permissions
+
+Use CreateAce(T, permission) and CreateAce(T, permission, sid) to create an "Access Control Entry" or ACE.  An ACE represents a single permission (parameter "permission") on an object (parameter "T") given to a single user (either the currently authenticated User or User represented by parameter "sid").  
+
+###### Delete a Permission
+Likewise the GenericAclController.DeleteACE(T, Permission, Sid) will delete a single permission.
