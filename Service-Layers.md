@@ -81,6 +81,8 @@ When an object that has an ACL is deleted (ie. in the service implementation del
 
  You will use the GenericAclController.java class in the service layer implementation to grant and revoke permissions.  The object must have already been registered with Spring and have an ACL previously created before you may uses these methods.
 
+You will almost always use these methods when an object is created to give permissions to the the object's creator.  If Users other than the author will be given permissions on the object, you will need to add methods to the Service Layer which exist specifically to give permission to other users.
+
 ###### Granting Permissions
 
 Use CreateAce(T, permission) and CreateAce(T, permission, sid) to create an "Access Control Entry" or ACE.  An ACE represents a single permission (parameter "permission") on an object (parameter "T") given to a single user (either the currently authenticated User or User represented by parameter "sid").  
