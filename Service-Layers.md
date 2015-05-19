@@ -35,6 +35,44 @@ PostFilter will read through the returned collection(filterObject) and remove an
 
 For more information about built in security annotations please see http://docs.spring.io/spring-security/site/docs/3.0.x/reference/el-access.html
 
+#### Register an Object with Spring and Create its ACL
+
+Before you can keep track of who is allowed which permissions on an object, you must first register the object with spring and create the ACL for that object.
+
+###### Which objects require registration?
+
+Any object belonging to a class which you will require object level permissions for.  Not all objects require an ACL. Here are two cases where you would not create an ACL for an object.  
+
+1. The object belongs to another object (aggregation / composition) which already has an ACL and you will not be sharing permissions on the owned object with other users.
+1. The object is only used by the backend internally, there for no users would explicitly read/write/create them.
+
+Other than these two cases, most POJO's which contain domain data are going to use permissions and therefor require an access control list.
+
+###### How to Register an Object (except the User)
+
+First the class you wish to use ACLs on must implement the interface IAclObject. When an object of this class is instantiated you will need to use the GenericAclController.java class to register the object with Spring Security and create its ACL. There are two methods CreateACL(T) and CreateACL(T, sid) that are used to register the object.  CreateACL(T) will set ownership of the object to the currently authenticated User and CreateACL(T,sid) allows you to pass in the sid of another User which you would like to grant ownership to.
+
+**Please note our implementation of Springs ACL does not rely on ownership for anything and in many cases ownership is just given to the root user.
+
+After creating the ACL for a object you should be sure to give read, write, delete permissions to the User who created the object, if that is appropriate.
+
+Example implementation from SampleObjectServiceDbAccessImpl.java
+
+        @Override
+	@Transactional
+	public Long createSampleObject(SampleObject sampleObject)
+			throws AppException {
+
+		long sampleObjectId = sampleObjectDao
+				.createSampleObject(new SampleObjectEntity(sampleObject));
+		sampleObject.setId(sampleObjectId);
+		aclController.createACL(sampleObject);
+		aclController.createAce(sampleObject, CustomPermission.READ);
+		aclController.createAce(sampleObject, CustomPermission.WRITE);
+		aclController.createAce(sampleObject, CustomPermission.DELETE);
+		return sampleObjectId;
+	}
+
 #### Grant/Revoke Permissions for a User
 
 The GenericAclController.java class contains everything necessary for granting and revoking permissions.
